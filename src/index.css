@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/instrument-sans';
+
+@theme {
+  --color-ground: #241226; /* Aubergine */
+  --color-panel: #321b35;
+  --color-raised: #442747;
+  --color-line: #65436a;
+  --color-ink: #fdeff2;
+  --color-soft: #d3b5cd;
+  --color-worm: #ff9aa8; /* deine Melodie */
+  --color-butter: #f6d06f; /* Vergleich und Hinweise */
+  --color-leaf: #b5d98a; /* passt */
+  --font-display: 'Gabarito Variable', 'Trebuchet MS', sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  body { @apply bg-ground font-sans text-ink antialiased; }
+  button, summary, select, [role='slider'] { cursor: pointer; }
+  button, a, label, select, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-butter); outline-offset: 2px; }
+  h1, h2, h3 { @apply font-display; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-raised px-5 font-semibold text-ink hover:bg-line disabled:opacity-50;
+}
+@utility btn-main {
+  @apply bg-worm text-ground hover:bg-[#ffb4be];
+}
+@utility field {
+  @apply min-h-11 w-full rounded-lg border border-line bg-ground px-3 text-base text-ink placeholder:text-soft/60;
+}
+
+dialog::backdrop { background: rgb(20 8 22 / 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
