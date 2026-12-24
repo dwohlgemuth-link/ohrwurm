@@ -5,15 +5,16 @@
  *   1. ACRCloud-Projekt "Audio & Video Recognition" mit "Cover Song (humming) Identification" anlegen.
  *   2. In Vercel unter Settings > Environment Variables eintragen:
  *        ACR_HOST  ACR_ACCESS_KEY  ACR_ACCESS_SECRET
- *        VITE_RECOGNITION_API_URL = /api/recognize      (schaltet die App vom Demo-Modus um)
- *   3. Neu deployen.
+ *   3. Neu deployen. Die App schaltet dann von selbst auf die echte Erkennung um.
  *
- * Liegt die App auf GitHub Pages: zusätzlich ALLOWED_ORIGIN = https://name.github.io setzen.
+ * Weitere Seiten, die diese Funktion nutzen dürfen: ALLOWED_ORIGIN (mit Komma getrennt).
  *
  * Für einen anderen Dienst nur `identify()` austauschen.
  */
 import { createHmac } from 'node:crypto'
 
+/** Die GitHub-Pages-Version der App */
+const DEFAULT_ORIGIN = 'https://dwohlgemuth-link.github.io'
 const MAX_BYTES = 2 * 1024 * 1024 // 15 s WAV sind rund 0,5 MB
 
 interface Match {
@@ -82,7 +83,7 @@ async function identify(audio: Blob): Promise<Match[]> {
 function isAllowed(request: Request): boolean {
   const origin = request.headers.get('origin')
   if (!origin) return false
-  if ((process.env.ALLOWED_ORIGIN ?? '').split(',').some((o) => o.trim() === origin)) return true
+  if ((process.env.ALLOWED_ORIGIN || DEFAULT_ORIGIN).split(',').some((o) => o.trim() === origin)) return true
   try {
     return new URL(origin).host === request.headers.get('host')
   } catch {

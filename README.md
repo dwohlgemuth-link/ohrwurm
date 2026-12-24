@@ -68,19 +68,17 @@ Jeder Push auf `main` testet, baut und veröffentlicht die App (`.github/workflo
 
 Ohne diesen Schritt läuft alles im Demo-Modus. `api/recognize.ts` ist die einzige Serverdatei und spricht mit [ACRCloud](https://docs.acrcloud.com/), das auch gesummte Melodien erkennt. Mit einem echten Konto ist sie noch nicht getestet.
 
-1. Bei ACRCloud ein Projekt vom Typ „Audio & Video Recognition“ mit „Cover Song (humming) Identification“ anlegen.
-2. Projekt zu Vercel bringen (`npx vercel`).
-3. Die Werte aus `.env.example` in Vercel als Environment Variables eintragen.
-4. Neu deployen: `npx vercel --prod`.
+Geht komplett im Browser, auch am Handy:
 
-Pages kann keine Serverdateien ausführen. Soll die App dort bleiben und nur die Erkennung bei Vercel laufen:
+1. Auf https://console.acrcloud.com registrieren und ein Projekt „Audio & Video Recognition“ anlegen: Bucket **ACRCloud Music**, Audio Source **Recorded Audio**, Audio Engine **Audio Fingerprinting & Cover Song (humming) Identification**.
+2. Auf https://vercel.com/new dieses Repo importieren und unter Environment Variables eintragen: `ACR_HOST`, `ACR_ACCESS_KEY`, `ACR_ACCESS_SECRET`.
+3. **Deploy**. Die App erkennt die Schlüssel und schaltet vom Demo-Modus auf ACRCloud um.
 
-- in Vercel `ALLOWED_ORIGIN` auf `https://dwohlgemuth-link.github.io` setzen
-- auf GitHub unter Settings > Secrets and variables > Actions > Variables `VITE_RECOGNITION_API_URL` auf `https://DEIN-PROJEKT.vercel.app/api/recognize` setzen und den Workflow neu starten
+Damit auch die Pages-Version die echte Erkennung nutzt: auf GitHub unter Settings > Secrets and variables > Actions > Variables `VITE_RECOGNITION_API_URL` auf `https://DEIN-PROJEKT.vercel.app/api/recognize` setzen und den Workflow neu starten.
 
 Lokal testen: `.env.example` nach `.env` kopieren, ausfüllen, `npx vercel dev`.
 
-Fällt die API aus, fragt die App nach und wechselt nie still in den Demo-Modus. Werte mit `VITE_` sind im Browser lesbar, Schlüssel gehören nur in die `ACR_`-Variablen. Für eine öffentliche App solltest du zusätzlich die Anfragen pro Person begrenzen.
+Fällt die API aus, fragt die App nach und wechselt nie still in den Demo-Modus. Schlüssel gehören nie ins Repo und nie in eine Variable mit `VITE_`. Für eine öffentliche App solltest du zusätzlich die Anfragen pro Person begrenzen.
 
 ### Anderer Dienst
 

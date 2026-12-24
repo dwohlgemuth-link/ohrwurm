@@ -49,7 +49,11 @@ describe('Vercel-Funktion', () => {
     expect((await call('https://app.example', false)).status).toBe(400)
     expect((await call('https://app.example')).status).toBe(503)
   })
-  it('lässt GitHub Pages nur zu, wenn es eingetragen ist', async () => {
+  it('lässt die eigene Pages-Seite ohne Einrichtung zu', async () => {
+    expect((await call('https://dwohlgemuth-link.github.io')).status).toBe(503)
+    expect((await call('https://name.github.io')).status).toBe(403)
+  })
+  it('lässt weitere Seiten nur zu, wenn sie eingetragen sind', async () => {
     vi.stubEnv('ALLOWED_ORIGIN', 'https://name.github.io')
     const res = await call('https://name.github.io')
     expect(res.status).toBe(503) // erlaubt, nur die Schlüssel fehlen
